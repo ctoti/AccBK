@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile Python files
+        run: python -m compileall app run.py config.py flask_login.py
+
+      - name: Smoke test routes
+        run: |
+          python - <<'PY'
+          from app import create_app
+
+          app = create_app()
+          client = app.test_client()
+          response = client.post(
+              "/auth/login",
+              data={"username": "admin", "password": "admin123"},
+              follow_redirects=True,
+          )
+          assert response.status_code == 200
+
+          paths = [
+              "/",
+              "/accounts/",
+              "/transactions/",
+              "/journals/",
+              "/invoices/",
+              "/bills/",
+              "/bank/",
+              "/tax/",
+              "/reports/",
+              "/assistant/",
+              "/help",
+          ]
+          for path in paths:
+              response = client.get(path)
+              assert response.status_code == 200, (path, response.status_code)
+          PY
