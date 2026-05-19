@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1>Dashboard</h1><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('business.profile') }}">Business Profile</a></div>
+<div class="metric-grid">
+  <div class="metric"><span>Total Income</span><strong>{{ pnl.total_income }}</strong></div>
+  <div class="metric"><span>Total Expenses</span><strong>{{ pnl.total_expenses }}</strong></div>
+  <div class="metric"><span>Net Profit/Loss</span><strong>{{ pnl.net_profit }}</strong></div>
+  <div class="metric"><span>Cash at Bank</span><strong>{{ cash }}</strong></div>
+  <div class="metric"><span>Receivables</span><strong>{{ ar }}</strong></div>
+  <div class="metric"><span>Payables</span><strong>{{ ap }}</strong></div>
+  <div class="metric"><span>Tax Payable</span><strong>{{ tax }}</strong></div>
+</div>
+<div class="row mt-4">
+  <div class="col-lg-6"><h2>Insights</h2><ul class="list-group">{% for item in insights %}<li class="list-group-item">{{ item }}</li>{% endfor %}</ul></div>
+  <div class="col-lg-3"><h2>Outstanding Invoices</h2><ul class="list-group">{% for invoice in overdue_invoices %}<li class="list-group-item">{{ invoice.invoice_number }} · {{ invoice.total_amount }}</li>{% else %}<li class="list-group-item">None overdue</li>{% endfor %}</ul></div>
+  <div class="col-lg-3"><h2>Overdue Bills</h2><ul class="list-group">{% for bill in overdue_bills %}<li class="list-group-item">{{ bill.bill_number }} · {{ bill.total_amount }}</li>{% else %}<li class="list-group-item">None overdue</li>{% endfor %}</ul></div>
+</div>
+{% endblock %}

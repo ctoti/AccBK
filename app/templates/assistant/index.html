@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AI Assistant</h1>
+<form method="post" class="assistant-form"><textarea class="form-control" name="question" rows="4" placeholder="Ask about profit, tax, overdue invoices, unpaid suppliers, or monthly performance"></textarea><button class="btn btn-primary mt-2">Ask</button></form>
+{% if answer %}<div class="alert alert-info mt-3">{{ answer }}</div>{% endif %}
+<h2>Integration Plan</h2>
+<p>The local assistant currently answers from accounting data with deterministic rules. A later cloud or local LLM adapter can add categorization, anomaly detection, report explanations, and executive summaries while requiring explicit user approval before any record changes.</p>
+{% endblock %}

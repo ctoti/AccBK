@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<h1>Accounts Payable</h1><table class="table table-sm table-striped"><tr><th>Bill</th><th>Supplier</th><th>Due</th><th>Total</th><th>Status</th></tr>{% for b in bills %}<tr><td>{{ b.bill_number }}</td><td>{{ b.supplier.name }}</td><td>{{ b.due_date }}</td><td>{{ b.total_amount }}</td><td>{{ b.payment_status }}</td></tr>{% endfor %}</table>{% endblock %}

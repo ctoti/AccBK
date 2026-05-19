@@ -1,0 +1,8 @@
+<form class="filters" method="get">
+  <input class="form-control form-control-sm" type="date" name="start" value="{{ request.args.get('start','') }}">
+  <input class="form-control form-control-sm" type="date" name="end" value="{{ request.args.get('end','') }}">
+  <button class="btn btn-sm btn-primary">Filter</button>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?format=csv">CSV</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?format=xlsx">Excel</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?format=pdf">PDF</a>
+</form>

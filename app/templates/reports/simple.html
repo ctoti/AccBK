@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>{% include "reports/_filters.html" %}
+<table class="table table-sm table-striped mt-3">
+  <tr>{% for header in headers %}<th>{{ header }}</th>{% endfor %}</tr>
+  {% for row in rows %}<tr>{% for header in headers %}<td>{{ row[header] }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% endblock %}

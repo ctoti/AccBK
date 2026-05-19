@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Balance Sheet</h1><form class="filters" method="get"><input class="form-control form-control-sm" type="date" name="end" value="{{ request.args.get('end','') }}"><button class="btn btn-sm btn-primary">Filter</button><a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?format=csv">CSV</a><a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?format=xlsx">Excel</a><a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?format=pdf">PDF</a></form>
+{% for section, rows in groups.items() %}<h2>{{ section }}</h2><table class="table table-sm">{% for account, amount in rows %}<tr><td>{{ account.code }} {{ account.name }}</td><td class="text-end">{{ amount }}</td></tr>{% endfor %}<tr class="fw-bold"><td>Total {{ section }}</td><td class="text-end">{{ totals[section] }}</td></tr></table>{% endfor %}
+{% endblock %}

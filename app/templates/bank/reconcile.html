@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bank Reconciliation</h1>
+<form class="grid-form" method="post"><select class="form-select" name="bank_account_id">{% for b in bank_accounts %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select><input class="form-control" type="date" name="statement_date" required><input class="form-control" name="statement_balance" type="number" step="0.01" placeholder="Statement balance" required><button class="btn btn-primary">Compare Balance</button></form>
+<table class="table table-sm table-striped mt-3"><tr><th>Date</th><th>Bank</th><th>Statement</th><th>System</th><th>Difference</th><th>Status</th></tr>{% for r in reconciliations %}<tr><td>{{ r.statement_date }}</td><td>{{ r.bank_account.name }}</td><td>{{ r.statement_balance }}</td><td>{{ r.system_balance }}</td><td>{{ r.difference }}</td><td>{{ r.status }}</td></tr>{% endfor %}</table>
+{% endblock %}

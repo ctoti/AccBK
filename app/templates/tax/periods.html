@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tax Periods</h1>
+<form class="grid-form" method="post"><input class="form-control" name="name" placeholder="Period name" required><input class="form-control" type="date" name="start_date" required><input class="form-control" type="date" name="end_date" required><button class="btn btn-primary">Add Period</button></form>
+<table class="table table-sm table-striped mt-3"><tr><th>Name</th><th>Start</th><th>End</th><th>Status</th><th>Worksheet</th></tr>{% for p in periods %}<tr><td>{{ p.name }}</td><td>{{ p.start_date }}</td><td>{{ p.end_date }}</td><td>{{ p.status }}</td><td><a href="{{ url_for('tax.tax_return', period_id=p.id) }}">Open</a></td></tr>{% endfor %}</table>
+{% endblock %}

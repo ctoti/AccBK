@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Business Profile</h1>
+<form method="post" class="wide-form">
+  {% set p = profile %}
+  <input class="form-control" name="business_name" value="{{ p.business_name if p else '' }}" placeholder="Business name" required>
+  <input class="form-control" name="trading_name" value="{{ p.trading_name if p else '' }}" placeholder="Trading name">
+  <input class="form-control" name="tax_identification_number" value="{{ p.tax_identification_number if p else '' }}" placeholder="Tax Identification Number">
+  <input class="form-control" name="registration_number" value="{{ p.registration_number if p else '' }}" placeholder="Business registration number">
+  <textarea class="form-control" name="address" placeholder="Business address">{{ p.address if p else '' }}</textarea>
+  <textarea class="form-control" name="contact_details" placeholder="Contact details">{{ p.contact_details if p else '' }}</textarea>
+  <textarea class="form-control" name="bank_account_details" placeholder="Bank account details">{{ p.bank_account_details if p else '' }}</textarea>
+  <input class="form-control" type="date" name="financial_year_start" value="{{ p.financial_year_start if p else '' }}">
+  <input class="form-control" type="date" name="financial_year_end" value="{{ p.financial_year_end if p else '' }}">
+  <input class="form-control" name="tax_period_settings" value="{{ p.tax_period_settings if p else 'Quarterly' }}" placeholder="Tax period settings">
+  <select class="form-select" name="business_type">{% for t in ['Sole trader','Partnership','Company','Non-profit'] %}<option {{ 'selected' if p and p.business_type == t else '' }}>{{ t }}</option>{% endfor %}</select>
+  <button class="btn btn-primary">Save Profile</button>
+</form>
+{% endblock %}

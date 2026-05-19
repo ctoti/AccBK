@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AccBK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 950: '#2a0710', 900: '#3f0b18', 800: '#5d1025', 700: '#74162d' },
+            gold: { 600: '#bd8b22', 500: '#d6a537', 100: '#fff4d6' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="{{ url_for('static', filename='css/app.css') }}" rel="stylesheet">
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<input class="nav-check" id="nav-toggle" type="checkbox">
+<div class="app-layout">
+  <aside class="app-sidebar">
+    <a class="app-brand" href="{{ url_for('main.dashboard') }}"><span class="brand-mark">A</span><span><strong>AccBK</strong><small>Bookkeeping Suite</small></span></a>
+    <nav class="side-nav">
+      <p>Workspace</p>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.dashboard' else '' }}" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('accounts.') else '' }}" href="{{ url_for('accounts.index') }}">Chart of Accounts</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('transactions.') else '' }}" href="{{ url_for('transactions.index') }}">Transactions</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('journals.') else '' }}" href="{{ url_for('journals.index') }}">Journal Entries</a>
+      <p>Operations</p>
+      <a class="nav-link {{ 'active' if request.endpoint == 'parties.customers' else '' }}" href="{{ url_for('parties.customers') }}">Customers</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('invoices.') else '' }}" href="{{ url_for('invoices.index') }}">Invoices</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'parties.suppliers' else '' }}" href="{{ url_for('parties.suppliers') }}">Suppliers</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('bills.') else '' }}" href="{{ url_for('bills.index') }}">Bills</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('bank.') else '' }}" href="{{ url_for('bank.index') }}">Bank</a>
+      <p>Review</p>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('tax.') else '' }}" href="{{ url_for('tax.setup') }}">Tax</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('reports.') else '' }}" href="{{ url_for('reports.index') }}">Reports</a>
+      <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('assistant.') else '' }}" href="{{ url_for('assistant.index') }}">Assistant</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.help_page' else '' }}" href="{{ url_for('main.help_page') }}">Help</a>
+    </nav>
+  </aside>
+  <div class="app-workspace">
+    <header class="app-topbar">
+      <label class="nav-toggle" for="nav-toggle">Menu</label>
+      <div class="topbar-title">
+        <span>Local accounting workspace</span>
+        <strong>{{ current_user.role.name }}</strong>
+      </div>
+      <div class="topbar-actions">
+        <span class="user-chip">{{ current_user.username }}</span>
+        <a class="btn btn-gold btn-sm" href="{{ url_for('auth.logout') }}">Logout</a>
+      </div>
+    </header>
+{% else %}
+<div class="public-layout">
+  <div class="app-workspace">
+{% endif %}
+    <main class="app-main{% if not current_user.is_authenticated %} public-main{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  </div>
+{% if current_user.is_authenticated %}
+  <label class="nav-scrim" for="nav-toggle"></label>
+{% endif %}
+</div>
+</body>
+</html>

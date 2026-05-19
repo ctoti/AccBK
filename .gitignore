@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Flask and local configuration
+.env
+.flaskenv
+instance/
+uploads/
+
+# Databases and generated exports
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.xlsx
+*.pdf
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

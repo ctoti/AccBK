@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profit and Loss</h1>{% include "reports/_filters.html" %}
+<h2>Income</h2><table class="table table-sm">{% for account, amount in report.income %}<tr><td>{{ account.code }} {{ account.name }}</td><td class="text-end">{{ amount }}</td></tr>{% endfor %}<tr class="fw-bold"><td>Total Income</td><td class="text-end">{{ report.total_income }}</td></tr></table>
+<h2>Expenses</h2><table class="table table-sm">{% for account, amount in report.expenses %}<tr><td>{{ account.code }} {{ account.name }}</td><td class="text-end">{{ amount }}</td></tr>{% endfor %}<tr class="fw-bold"><td>Total Expenses</td><td class="text-end">{{ report.total_expenses }}</td></tr><tr class="fw-bold"><td>Net Profit</td><td class="text-end">{{ report.net_profit }}</td></tr></table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<div class="report-links">
+  <a href="{{ url_for('reports.trial_balance_report') }}">Trial Balance</a>
+  <a href="{{ url_for('reports.ledger_report') }}">General Ledger</a>
+  <a href="{{ url_for('reports.pnl_report') }}">Profit and Loss</a>
+  <a href="{{ url_for('reports.balance_sheet_report') }}">Balance Sheet</a>
+  <a href="{{ url_for('reports.cash_flow') }}">Cash Flow Statement</a>
+  <a href="{{ url_for('reports.receivables') }}">Accounts Receivable</a>
+  <a href="{{ url_for('reports.payables') }}">Accounts Payable</a>
+  <a href="{{ url_for('reports.tax_summary') }}">Tax Summary</a>
+  <a href="{{ url_for('reports.bank_reconciliation') }}">Bank Reconciliation</a>
+  <a href="{{ url_for('reports.expense_report') }}">Expense Report</a>
+  <a href="{{ url_for('reports.income_report') }}">Income Report</a>
+  <a href="{{ url_for('reports.journal_report') }}">Journal Entry Report</a>
+  <a href="{{ url_for('reports.audit_trail') }}">Audit Trail</a>
+</div>
+<p class="text-muted mt-3">Report exports support CSV, XLSX, and PDF by adding <code>?format=csv</code>, <code>?format=xlsx</code>, or <code>?format=pdf</code>.</p>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Trial Balance</h1>{% include "reports/_filters.html" %}
+<table class="table table-sm table-striped mt-3"><tr><th>Account</th><th class="text-end">Debit</th><th class="text-end">Credit</th></tr>{% for r in rows %}<tr><td>{{ r.account.code }} {{ r.account.name }}</td><td class="text-end">{{ r.debit }}</td><td class="text-end">{{ r.credit }}</td></tr>{% endfor %}<tr class="fw-bold"><td>Total</td><td class="text-end">{{ total_debit }}</td><td class="text-end">{{ total_credit }}</td></tr></table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Transactions</h1>
+<form method="post" class="grid-form">
+  <input class="form-control" type="date" name="date" required>
+  <input class="form-control" name="reference" placeholder="Reference" required>
+  <select class="form-select" name="transaction_type">{% for t in ['Income','Expense','Bank Deposit','Bank Withdrawal','Transfer','Owner Drawing','Capital Contribution','Loan Repayment','Asset Purchase','Tax Payment'] %}<option>{{ t }}</option>{% endfor %}</select>
+  <input class="form-control" name="description" placeholder="Description">
+  <select class="form-select" name="debit_account_id">{% for a in accounts %}<option value="{{ a.id }}">{{ a.code }} {{ a.name }}</option>{% endfor %}</select>
+  <select class="form-select" name="credit_account_id">{% for a in accounts %}<option value="{{ a.id }}">{{ a.code }} {{ a.name }}</option>{% endfor %}</select>
+  <input class="form-control" name="amount" type="number" step="0.01" placeholder="Amount" required>
+  <input class="form-control" name="tax_component" type="number" step="0.01" placeholder="Tax component">
+  <select class="form-select" name="status"><option>draft</option><option>posted</option></select>
+  <button class="btn btn-primary">Save Transaction</button>
+</form>
+<table class="table table-sm table-striped mt-3"><tr><th>Date</th><th>Ref</th><th>Type</th><th>Status</th><th>Lines</th><th></th></tr>{% for t in transactions %}<tr><td>{{ t.date }}</td><td>{{ t.reference }}</td><td>{{ t.transaction_type }}</td><td>{{ t.status }}</td><td>{% for l in t.lines %}{{ l.account.code }} D{{ l.debit }} C{{ l.credit }}<br>{% endfor %}</td><td>{% if t.status != 'posted' %}<form method="post" action="{{ url_for('transactions.post', transaction_id=t.id) }}"><button class="btn btn-sm btn-outline-success">Post</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% endblock %}

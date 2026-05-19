@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-shell">
+  <form class="panel" method="post">
+    <h1>AccBK Login</h1>
+    <label class="form-label">Username</label>
+    <input class="form-control" name="username" required autofocus>
+    <label class="form-label mt-3">Password</label>
+    <input class="form-control" name="password" type="password" required>
+    <button class="btn btn-primary w-100 mt-4">Login</button>
+    <p class="text-muted small mt-3 mb-0">Default local admin: admin / admin123</p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="help-layout">
+  <aside class="help-toc">
+    <h2>Help Contents</h2>
+    <a href="#getting-started">Getting Started</a>
+    <a href="#security">Users and Roles</a>
+    <a href="#business-profile">Business Profile</a>
+    <a href="#accounts">Chart of Accounts</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#sales">Sales and Invoices</a>
+    <a href="#purchases">Purchases and Bills</a>
+    <a href="#bank">Bank and Cashbook</a>
+    <a href="#journals">Journal Entries</a>
+    <a href="#tax">Tax Management</a>
+    <a href="#reports">Reports and Exports</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#backup">Backup and Local Data</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+  </aside>
+
+  <section class="help-content">
+    <div class="page-head">
+      <h1>AccBK Help</h1>
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('reports.index') }}">Open Reports</a>
+    </div>
+
+    <section id="getting-started" class="help-section">
+      <h2>Getting Started</h2>
+      <p>AccBK is a local bookkeeping system for small businesses. It records financial activity using double-entry accounting and generates practical reports from posted transactions.</p>
+      <ol>
+        <li>Log in with your user account.</li>
+        <li>Complete the business profile.</li>
+        <li>Review the default chart of accounts and add any business-specific accounts.</li>
+        <li>Create customers and suppliers.</li>
+        <li>Record invoices, bills, payments, bank entries, and journals.</li>
+        <li>Use reports to review financial position and prepare tax summaries.</li>
+      </ol>
+      <p>The first local administrator is created automatically with username <code>admin</code> and password <code>admin123</code>. Change this password before entering real business data.</p>
+    </section>
+
+    <section id="security" class="help-section">
+      <h2>Users and Roles</h2>
+      <p>User access is controlled by roles and permissions. Administrators can create users from the Users page.</p>
+      <table class="table table-sm">
+        <tr><th>Role</th><th>Typical Use</th></tr>
+        <tr><td>Administrator</td><td>Full system setup, user management, permissions, and all accounting features.</td></tr>
+        <tr><td>Accountant</td><td>Bookkeeping, journals, approvals, tax, reports, and accounting review.</td></tr>
+        <tr><td>Business Owner</td><td>Operational review, sales, purchases, banking, tax, and reports.</td></tr>
+        <tr><td>Data Entry Officer</td><td>Daily entry of invoices, bills, receipts, payments, and bank data.</td></tr>
+        <tr><td>Viewer</td><td>Read-only dashboard and report access.</td></tr>
+      </table>
+      <p>Passwords are stored as hashes. Audit logs record important actions such as login, record creation, posting, imports, and updates.</p>
+    </section>
+
+    <section id="business-profile" class="help-section">
+      <h2>Business Profile</h2>
+      <p>Use Business Profile to store the business name, trading name, tax number, registration number, address, contact details, bank details, financial year, tax period, and business type.</p>
+      <p>These details provide the foundation for reports, tax worksheets, and future return forms.</p>
+    </section>
+
+    <section id="accounts" class="help-section">
+      <h2>Chart of Accounts</h2>
+      <p>The chart of accounts is the list of ledger accounts used by the business. Every transaction posts debit and credit lines to these accounts.</p>
+      <ul>
+        <li><strong>Assets</strong>: cash, bank, receivables, inventory, equipment.</li>
+        <li><strong>Liabilities</strong>: payables, loans, other obligations.</li>
+        <li><strong>Equity</strong>: owner capital, drawings, retained value.</li>
+        <li><strong>Income</strong>: sales and other revenue.</li>
+        <li><strong>Cost of Sales</strong>: direct costs of goods or services sold.</li>
+        <li><strong>Expenses</strong>: rent, utilities, wages, supplies, and overheads.</li>
+        <li><strong>Tax Payable</strong>: tax collected on sales or payable to the authority.</li>
+        <li><strong>Tax Receivable</strong>: tax paid on purchases or recoverable from the authority.</li>
+      </ul>
+      <p>Opening balances are included in account balances and reports. Deactivate accounts that should no longer be used instead of deleting historical accounts.</p>
+    </section>
+
+    <section id="transactions" class="help-section">
+      <h2>Transactions</h2>
+      <p>Transactions record business activity such as income, expenses, deposits, withdrawals, transfers, owner drawings, capital contributions, loan repayments, asset purchases, and tax payments.</p>
+      <p>Each transaction requires a debit account, credit account, amount, date, reference, type, description, status, and optional tax component.</p>
+      <div class="help-note">
+        <strong>Accounting rule:</strong> A valid transaction must affect at least two accounts, and total debits must equal total credits.
+      </div>
+      <p>Draft transactions are saved for review but do not affect final reports. Posted transactions are included in ledgers, tax summaries, and financial statements.</p>
+    </section>
+
+    <section id="sales" class="help-section">
+      <h2>Sales and Invoices</h2>
+      <p>Create customers before creating invoices. An invoice records the customer, invoice number, invoice date, due date, item description, quantity, unit price, tax, discount, total amount, and payment status.</p>
+      <p>When an invoice is created, AccBK posts:</p>
+      <ul>
+        <li>Debit Accounts Receivable for the invoice total.</li>
+        <li>Credit Sales Income for the sale amount.</li>
+        <li>Credit Tax Payable for sales tax, when entered.</li>
+      </ul>
+      <p>Recording an invoice payment debits Cash at Bank and credits Accounts Receivable. Customer balances and receivables reports use invoice and payment records.</p>
+    </section>
+
+    <section id="purchases" class="help-section">
+      <h2>Purchases and Bills</h2>
+      <p>Create suppliers before recording bills. A bill records the supplier, bill number, bill date, due date, expense category, description, quantity, unit price, tax, total amount, and payment status.</p>
+      <p>When a bill is created, AccBK posts:</p>
+      <ul>
+        <li>Debit the selected expense or cost account.</li>
+        <li>Debit Tax Receivable for purchase tax, when entered.</li>
+        <li>Credit Accounts Payable for the bill total.</li>
+      </ul>
+      <p>Recording a bill payment debits Accounts Payable and credits Cash at Bank. Supplier balances and payables reports use bill and payment records.</p>
+    </section>
+
+    <section id="bank" class="help-section">
+      <h2>Bank and Cashbook</h2>
+      <p>Bank accounts are linked to asset accounts in the chart of accounts. Use the Bank module to create bank accounts, import bank transactions, enter manual bank records, and compare bank statement balances against system balances.</p>
+      <p>CSV bank imports require these columns: <code>date</code>, <code>description</code>, <code>reference</code>, and <code>amount</code>.</p>
+      <p>Bank reconciliation stores the statement date, statement balance, system balance, difference, and status. Differences should be investigated using the General Ledger and bank transaction lists.</p>
+    </section>
+
+    <section id="journals" class="help-section">
+      <h2>Journal Entries</h2>
+      <p>Journal entries are for accountant adjustments, corrections, accruals, depreciation, reclassifications, opening balances, and other manual postings.</p>
+      <p>A journal may include multiple debit and credit lines. It must balance before posting. Posted journals create linked accounting transactions and appear in the General Ledger and Journal Entry Report.</p>
+    </section>
+
+    <section id="tax" class="help-section">
+      <h2>Tax Management</h2>
+      <p>Use Tax Setup to define tax rates and map tax accounts. Use Tax Periods to create reporting periods such as monthly, quarterly, or annual periods.</p>
+      <p>The tax return worksheet calculates:</p>
+      <ul>
+        <li>Tax collected on sales from Tax Payable accounts.</li>
+        <li>Tax paid on purchases from Tax Receivable accounts.</li>
+        <li>Net tax payable as tax collected minus tax paid.</li>
+      </ul>
+      <p>Tax reports should be reviewed against source invoices, bills, payments, and tax components before lodging any return.</p>
+    </section>
+
+    <section id="reports" class="help-section">
+      <h2>Reports and Exports</h2>
+      <p>Reports are generated from posted, non-deleted transactions only. Draft transactions are excluded.</p>
+      <table class="table table-sm">
+        <tr><th>Report</th><th>Purpose</th></tr>
+        <tr><td>Trial Balance</td><td>Checks debit and credit balances across all accounts.</td></tr>
+        <tr><td>General Ledger</td><td>Shows transaction lines by account and date.</td></tr>
+        <tr><td>Profit and Loss</td><td>Shows income, expenses, and net profit or loss.</td></tr>
+        <tr><td>Balance Sheet</td><td>Shows assets, liabilities, equity, and tax balances.</td></tr>
+        <tr><td>Cash Flow Statement</td><td>Summarizes cash and bank movement.</td></tr>
+        <tr><td>Receivables</td><td>Lists customer invoices and payment status.</td></tr>
+        <tr><td>Payables</td><td>Lists supplier bills and payment status.</td></tr>
+        <tr><td>Tax Summary</td><td>Summarizes tax payable and tax receivable accounts.</td></tr>
+        <tr><td>Bank Reconciliation</td><td>Lists statement balance comparisons.</td></tr>
+        <tr><td>Audit Trail</td><td>Shows user and system activity history.</td></tr>
+      </table>
+      <p>Report pages support date filters where applicable. Export buttons produce CSV, Excel, or PDF files.</p>
+    </section>
+
+    <section id="dashboard" class="help-section">
+      <h2>Dashboard</h2>
+      <p>The dashboard summarizes total income, total expenses, net profit or loss, cash at bank, accounts receivable, accounts payable, tax payable, overdue invoices, overdue bills, and basic financial insights.</p>
+      <p>Use the dashboard as a management view. Use the formal reports for accounting review, tax work, and period-end checks.</p>
+    </section>
+
+    <section id="assistant" class="help-section">
+      <h2>Assistant</h2>
+      <p>The assistant answers common questions from stored accounting data, such as profit, unpaid invoices, unpaid supplier bills, and tax worksheet guidance.</p>
+      <p>The assistant is read-only in this version. It does not create, edit, approve, post, or delete accounting records. Future AI features should create recommendations that require user approval before affecting books.</p>
+    </section>
+
+    <section id="backup" class="help-section">
+      <h2>Backup and Local Data</h2>
+      <p>The local SQLite database is stored at <code>instance/accbk.sqlite</code>. This file contains the accounting records.</p>
+      <ul>
+        <li>Back up the SQLite file regularly.</li>
+        <li>Store backups outside the application folder.</li>
+        <li>Do not edit the database manually unless you understand the accounting and relational impact.</li>
+        <li>Keep uploaded receipts and attachments backed up with the database.</li>
+      </ul>
+      <p>For production or cloud use, migrate to PostgreSQL, add database migrations, configure HTTPS, and use a production WSGI server.</p>
+    </section>
+
+    <section id="troubleshooting" class="help-section">
+      <h2>Troubleshooting</h2>
+      <table class="table table-sm">
+        <tr><th>Problem</th><th>What to Check</th></tr>
+        <tr><td>Report looks wrong</td><td>Check date filters, transaction status, posting dates, account types, and whether records are still draft.</td></tr>
+        <tr><td>Trial Balance does not match expectations</td><td>Review opening balances and General Ledger lines for each affected account.</td></tr>
+        <tr><td>Invoice or bill is unpaid after payment</td><td>Confirm the payment amount and compare it to the invoice or bill total.</td></tr>
+        <tr><td>Bank reconciliation has a difference</td><td>Compare imported bank records, posted ledger entries, statement date, and statement balance.</td></tr>
+        <tr><td>Tax amount seems incorrect</td><td>Review tax components, tax account postings, and the selected tax period dates.</td></tr>
+        <tr><td>User cannot access a page</td><td>Check the user's role and assigned permissions.</td></tr>
+      </table>
+      <p>For local startup, run <code>python3 run.py</code> from the application directory and open <code>http://127.0.0.1:5000</code>.</p>
+    </section>
+  </section>
+</div>
+{% endblock %}

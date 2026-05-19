@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bank Transactions</h1>
+<form class="grid-form" method="post" enctype="multipart/form-data"><select class="form-select" name="bank_account_id">{% for b in bank_accounts %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select><input class="form-control" type="date" name="date"><input class="form-control" name="description" placeholder="Description"><input class="form-control" name="reference" placeholder="Reference"><input class="form-control" name="amount" type="number" step="0.01" placeholder="Amount"><input class="form-control" type="file" name="file" accept=".csv"><button class="btn btn-primary">Add or Import CSV</button></form>
+<p class="text-muted small">CSV columns: date, description, reference, amount.</p>
+<table class="table table-sm table-striped"><tr><th>Date</th><th>Bank</th><th>Description</th><th>Reference</th><th>Amount</th><th>Reconciled</th></tr>{% for t in bank_transactions %}<tr><td>{{ t.date }}</td><td>{{ t.bank_account.name }}</td><td>{{ t.description }}</td><td>{{ t.reference }}</td><td>{{ t.amount }}</td><td>{{ t.reconciled }}</td></tr>{% endfor %}</table>
+{% endblock %}
